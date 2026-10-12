@@ -22,7 +22,13 @@ pip install -r requirements.txt
 python src/recon.py
 ```
 
-Fetches the public FPL API and saves raw JSON snapshots to `data/raw/<UTC timestamp>/`.
+Fetches the public FPL API, saves raw JSON snapshots to `data/raw/<UTC timestamp>/` and writes an inspection report to `data/reports/`.
+
+To rebuild a report from a saved snapshot without using the network:
+
+```
+python src/recon.py data/raw/<UTC timestamp>
+```
 
 ## Layout
 
