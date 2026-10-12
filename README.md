@@ -1,2 +1,37 @@
-# FPL_Decision_Agent
-An LLM-powered Fantasy Premier League decision agent
+# FPL Copilot
+
+A data-driven Fantasy Premier League decision-support system, built in small evidence-backed milestones.
+
+Code calculates. Evidence informs. The LLM assists with investigation and explanation.
+
+## Status
+
+Milestone 0 - data reconnaissance (in progress). See `notes/progress.md`.
+
+## Setup
+
+```
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+## Run
+
+```
+python src/recon.py
+```
+
+Fetches the public FPL API and saves raw JSON snapshots to `data/raw/<UTC timestamp>/`.
+
+## Layout
+
+| Path | Purpose | In Git? |
+|---|---|---|
+| `src/` | Project code | yes |
+| `data/raw/` | Raw API snapshots, one folder per run | no (local only) |
+| `data/reports/` | Generated inspection reports | yes |
+| `notes/` | Progress log and decisions | yes |
+| `prototypes/` | Earlier experiments, kept for reference | yes |
+
+Secrets live in `.env`, which is never committed. Nothing in `src/` currently needs one: the FPL endpoints used are public.
