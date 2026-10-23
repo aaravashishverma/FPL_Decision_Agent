@@ -31,3 +31,18 @@ All wish-list player fields exist. Things to account for later:
 
 - Developer walkthrough, checkpoint question and break-it exercise for step 2.
 - Review these findings together and choose the first scanner signals.
+
+## 2026-10-24 - Milestone 0 closed
+
+Developer completed the step 2 walkthrough, checkpoint and break-it exercise. Findings reviewed.
+
+### Extra finding: per-player history (`element-summary/<id>/`)
+
+Probed by hand during GW8, not yet part of `recon.py`.
+
+- Returns `history` (one row per match this season, 41 fields incl. `minutes`, `starts`, `expected_goals`, `value`, `selected`), `fixtures` (remaining) and `history_past` (one summary row per previous season).
+- Season totals in `bootstrap-static` matched the sum of `history` minutes for the 12 players checked.
+- `history` already contains a row for a current-gameweek match that has not kicked off, with 0 minutes. Join each row to `fixtures` and drop rows whose fixture has not `started`, or a "0 minutes" trend will be fake.
+- One request per player, about 0.5 s each: all 667 players is roughly 6 minutes.
+
+Next: choose the first scanner signals (Phase 1).
