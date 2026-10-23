@@ -46,3 +46,19 @@ Probed by hand during GW8, not yet part of `recon.py`.
 - One request per player, about 0.5 s each: all 667 players is roughly 6 minutes.
 
 Next: choose the first scanner signals (Phase 1).
+
+## 2026-10-24 - Phase 1, signal 1: finishing gap
+
+Agreed first signals: finishing gap, minutes trend, availability alerts. Fixture run deferred.
+
+`src/signals.py` holds pure signal functions; `src/scan.py` reads a saved snapshot and writes `data/reports/scan_<snapshot>.md`. Tests in `tests/` (pytest).
+
+Design: for each player with at least 270 minutes, P(result at least this extreme | goals ~ Poisson(xG)). Flag at 0.10 or below.
+
+What the first run (GW8 snapshot) taught us:
+
+- League-wide, goals / xG = 0.93 but assists / xA = 1.47. FPL credits far more assists than xA measures, so per-player assists vs xA is biased (37 "over-performers", 1 under). Assists are now calibration-checked only, not flagged.
+- Without a minutes floor, the list was led by players with 21-136 minutes and one goal.
+- With the floor: 206 tested, 7 flagged above, 0 below. Pure luck alone could flag up to about 21, so at GW8 there is no evidence of finishing gaps beyond normal variance. Under-performance is barely detectable this early (0 goals is only flagged once xG reaches about 2.3).
+
+Next: availability alerts, then minutes trend (needs per-player history ingestion).

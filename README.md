@@ -6,7 +6,7 @@ Code calculates. Evidence informs. The LLM assists with investigation and explan
 
 ## Status
 
-Milestone 0 - data reconnaissance (in progress). See `notes/progress.md`.
+Milestone 0 (data reconnaissance) done. Phase 1 (opportunity scanner) in progress. See `notes/progress.md`.
 
 ## Setup
 
@@ -30,6 +30,20 @@ To rebuild a report from a saved snapshot without using the network:
 python src/recon.py data/raw/<UTC timestamp>
 ```
 
+Scan the newest snapshot for opportunity signals (reads saved data only, never fetches):
+
+```
+python src/scan.py
+```
+
+Writes `data/reports/scan_<UTC timestamp>.md`.
+
+Run the tests:
+
+```
+python -m pytest
+```
+
 ## Layout
 
 | Path | Purpose | In Git? |
@@ -37,6 +51,7 @@ python src/recon.py data/raw/<UTC timestamp>
 | `src/` | Project code | yes |
 | `data/raw/` | Raw API snapshots, one folder per run | no (local only) |
 | `data/reports/` | Generated inspection reports | yes |
+| `tests/` | Unit tests for reusable logic | yes |
 | `notes/` | Progress log and decisions | yes |
 | `prototypes/` | Earlier experiments, kept for reference | yes |
 
